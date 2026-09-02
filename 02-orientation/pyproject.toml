@@ -1,0 +1,9 @@
+[project]
+name = "metric-aggregator"
+version = "0.1.0"
+dependencies = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
