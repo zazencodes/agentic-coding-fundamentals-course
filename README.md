@@ -21,9 +21,10 @@ Each directory contains a prepared environment or exercise tailored for a specif
 
 | Directory | What it is | Lesson |
 |---|---|---|
-| [`01-coding-agent-basics/`](./01-coding-agent-basics) | Nested workspace illustrating agent context boundary | Lesson 1 |
-| [`02-understanding-a-project/`](./02-understanding-a-project) | Project orientation drill with planted README issues | Lesson 2 |
-| [`03-project-instructions-agents-md/`](./03-project-instructions-agents-md) | Codebase with strong implicit conventions to codify in `AGENTS.md` | Lesson 3 |
+| [`00-setup-and-why-cli/`](./00-setup-and-why-cli) | Minimal stack verification & why we build from the CLI | Lesson 00 |
+| [`01-coding-agent-basics/`](./01-coding-agent-basics) | Nested workspace illustrating agent context boundary | Lesson 01 |
+| [`02-understanding-a-project/`](./02-understanding-a-project) | Project orientation drill with planted README issues | Lesson 02 |
+| [`03-project-instructions-agents-md/`](./03-project-instructions-agents-md) | Codebase with strong implicit conventions to codify in `AGENTS.md` | Lesson 03 |
 
 *(Additional lesson directories and the capstone project are added as you progress through the course.)*
 
