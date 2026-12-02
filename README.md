@@ -8,10 +8,10 @@
 
 Companion repository for **Agentic Coding Fundamentals** by ZazenCodes.
 
-This is the home for resources from the lessons: Alex's public setup, primary docs, research papers, tools worth following up on, and future code examples as the course expands.
+This is the home for resources from the lessons: my public setup, primary docs, research papers, tools worth following up on, and future code examples as the course expands.
 
-- **Take the course:** [zazencodes.com/courses/agentic-coding-fundamentals](https://zazencodes.com/courses/agentic-coding-fundamentals) — free introduction, lesson previews, and one-time lifetime access (including future lessons).
-- **Join the community:** [ZazenCodes Agentic Coding Club on Skool](https://www.skool.com/zazencodes-agentic-coding-club-7823) — weekly live build sessions, member discussions, and courses in rotation with Premium.
+- **Take the course:** [zazencodes.com/courses/agentic-coding-fundamentals](https://zazencodes.com/courses/agentic-coding-fundamentals) — The best learning experience with my course. One-time lifetime access (including future lessons), plus open access to the course introduction video and previews.
+- **Join the community:** [ZazenCodes Agentic Coding Club on Skool](https://www.skool.com/zazencodes-agentic-coding-club-7823) — Full course in the Skool classroom. Month-to-month access with Premium, plus weekly live build sessions, member discussions, and other courses in rotation.
 
 ## How to use this course (and this repo)
 
