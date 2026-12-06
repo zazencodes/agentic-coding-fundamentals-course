@@ -99,6 +99,8 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
 
 #### 02 · The agent loop
 
+Try the four-tool demo in an empty scratch directory. Ask Pi: “Write the word `perch` on one line in `demo.txt`, read it back, edit it to `gargoyle`, then run `ls demo.txt` and `wc -l demo.txt`.” Follow the tool results in sequence. The listing should show the file and the count should be one line.
+
 - **Harnesses & built-in tools:**
   - [Pi coding agent default tools](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md#tools) (`read`, `write`, `edit`, `bash`) and [Mario Zechner's Pi launch post](https://mariozechner.at/posts/2025-11-30-pi-coding-agent/)
   - [Codex Core (`openai/codex`, `codex-rs/core`)](https://github.com/openai/codex/tree/main/codex-rs/core) and [Codex CLI features](https://developers.openai.com/codex/cli/features/)
@@ -112,6 +114,8 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
 
 #### 03 · Harness extensions and permissions
 
+For the skill demo, open a [public skill and its instructions](https://github.com/zazencodes/skills/tree/main/skills/ascii-viz). Compare the description available at startup with the instructions the agent reads when you invoke it. For the permissions example, use a scratch project containing only a dummy `protected.txt` and a harmless sentence. Deny writes to that file with the harness permission settings, request an edit, then read the file yourself. Leave personal services disconnected during the exercise.
+
 - **Skills:** [Agent Skills specification (`agentskills.io`)](https://agentskills.io/specification) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Codex skills](https://learn.chatgpt.com/docs/build-skills)
 - **MCP:** [Model Context Protocol transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) · [MCP 2026-07-28 revision announcement](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 - **Subagents:** [Claude Code subagents](https://code.claude.com/docs/en/sub-agents) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
@@ -120,6 +124,8 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
 - **Autonomous credentials & payments (emerging tooling):** [1Password Service Accounts](https://developer.1password.com/docs/service-accounts) · [1Password CLI secret references](https://developer.1password.com/docs/cli/secret-references) · [Stripe Issuing spending controls](https://docs.stripe.com/issuing/controls/spending-controls)
 
 #### 04 · Context
+
+A sample handover for the scratch demo: “The goal was to check Pi’s four tools. In `demo.txt` the expected line is `gargoyle`. The first run showed one line. Open the file and run `wc -l demo.txt` again before continuing.” Change the file between sessions to see why a previous tool result needs a fresh check.
 
 - **Startup overhead & context windows:**
   - [Claude Code context window](https://code.claude.com/docs/en/context-window)
@@ -144,6 +150,10 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
 
 #### 05 · Planning a change
 
+At 13:14 Alex mentions [aicommit](https://github.com/zazencodes/zstack/tree/main/tools/aicommit). It can stage, commit and push with approval prompts disabled. Use a disposable repository and a scratch remote you own. Read `git status`, `git diff` and `git diff --staged` first. To follow the Requests example, read the [initial report](https://github.com/psf/requests/pull/7431#issuecomment-4444744937), [issue 7442](https://github.com/psf/requests/issues/7442) and [fix in PR 7441](https://github.com/psf/requests/pull/7441).
+
+To reproduce the private homepage planning demo, start with a local HTML page with enough text to scroll. A sample spec is: “Put a gargoyle character beside the title. As I scroll down the first screen, move it from its perch to the ground. Keep it clear of the text at narrow widths. With reduced motion enabled, leave it perched.” Ask two fresh sessions where the character should go, then give a reviewer only the agreed spec. Ask how they would tell if it worked.
+
 - **Git & forges:** [Pro Git: Recording Changes](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) · [GitHub CLI (`gh pr create`)](https://cli.github.com/manual/gh_pr_create) · [Entire docs](https://docs.entire.com/) · [Cursor Origin docs](https://cursor.com/docs/origin)
 - **Planning & subagents:** [Claude Code best practices](https://code.claude.com/docs/en/best-practices) · [Codex best practices](https://learn.chatgpt.com/guides/best-practices) · [Anthropic — *How we built our multi-agent research system*](https://www.anthropic.com/engineering/multi-agent-research-system)
 - **Voice prompting & dictation apps:**
@@ -153,6 +163,8 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
   - Speed studies cited: [Ruan et al. (2018)](https://arxiv.org/abs/1608.07323v2) · [Dhakal et al. (CHI 2018)](https://userinterfaces.aalto.fi/136Mkeystrokes/resources/chi-18-analysis.pdf)
 
 #### 06 · Specs and decisions
+
+Compare the three records for the homepage example. The **spec** gives the builder the scroll behavior above. An **ADR** could say “Use scroll position for the animation so the character follows the reader when they reverse direction.” A **devlog** could say “Checked scrolling down and back up at phone width. The character overlapped the title on the first pass. Moved the perch and repeated the check.” Record observations only after making them. [Alex’s ADR skill](https://github.com/zazencodes/skills/tree/main/skills/adr)
 
 - **Real-world spec systems examined in the lesson:**
   - **Warp:** [Zach Lloyd — *Software Engineering Is Becoming Factory Engineering* (at 10:35)](https://www.youtube.com/watch?v=tUPPVhBBcoM&t=635) · [Example spec pair (`specs/GH1063`)](https://github.com/warpdotdev/warp/tree/master/specs/GH1063) · [`warpdotdev/common-skills`](https://github.com/warpdotdev/common-skills)
@@ -164,6 +176,8 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
   - [Anthropic — *Effective harnesses for long-running agents*](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 
 #### 07 · Building
+
+At 26:10 Alex mentions the [TLDR skill](https://github.com/zazencodes/skills/tree/main/skills/tldr) for getting a shorter build report. In a scratch repo with an initial commit and the homepage spec checked in, run `git worktree add -b gargoyle ../gargoyle-build`. Start the builder in that folder and give it the spec path. Compare `git status` in each folder. Ask the builder which assumptions it made and which files contain the resulting behavior.
 
 - **Builder assumptions & autonomy research:**
   - [Ambig-SWE — Vijayvargiya et al. (ICLR 2026)](https://arxiv.org/abs/2502.13069)
@@ -177,6 +191,8 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
 ### Section 3: Verification
 
 #### 08 · Verification
+
+To verify the homepage demo, give a fresh reviewer the spec and the same revision the builder checked. At phone width, scroll down and back up, then repeat with reduced motion enabled. Record the viewport, observed position and whether the text stayed readable. Keep a screenshot or short recording of the first difference. For the invoice example, open the exported PDF and check a known line item on its rendered page.
 
 - **Why self-checking isn't enough:**
   - [Anthropic — *Harness design for long-running apps*](https://www.anthropic.com/engineering/harness-design-long-running-apps)
@@ -192,7 +208,7 @@ Curated references, docs, and studies from Part 1, grouped by lesson.
 
 ## Questions and feedback
 
-- **Enrolled students:** Use the private course discussion board on [zazencodes.com](https://zazencodes.com/courses/agentic-coding-fundamentals) or post in the [ZazenCodes Agentic Coding Club](https://www.skool.com/zazencodes-agentic-coding-club-7823) on Skool.
+- **Enrolled students:** Use the private course discussion board on [zazencodes.com](https://zazencodes.com/courses/agentic-coding-fundamentals/discussion) or use the [course discussion thread](https://www.skool.com/zazencodes-agentic-coding-club-7823/agentic-coding-fundamentals-course-discussion) on Skool.
 - **Broken link or typo in this repo?** Open an issue on GitHub.
 
 ## License
