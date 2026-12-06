@@ -29,8 +29,8 @@ Tool-agnostic mental models and practical workflows that apply to any coding age
 | Section | Lessons |
 | --- | --- |
 | **1. How coding agents work** | [01 · Language models](#01--language-models) · [02 · The agent loop](#02--the-agent-loop) · [03 · Harness extensions and permissions](#03--harness-extensions-and-permissions) · [04 · Context](#04--context) |
-| **2. Planning and building** | [05 · Planning a change](#05--planning-a-change) · [06 · Specs and decisions](#06--specs-and-decisions) · [07 · Building](#07--building) |
-| **3. Verification** | [08 · Verification](#08--verification) |
+| **2. Planning** | [05 · Planning a change](#05--planning-a-change) · [06 · Specs and decisions](#06--specs-and-decisions) |
+| **3. Building and verification** | [07 · Building](#07--building) · [08 · Verification](#08--verification) |
 
 ### Part 2 — Hands-on with my system
 
@@ -146,7 +146,7 @@ A sample handover for the scratch demo: “The goal was to check Pi’s four too
   - [Lin et al. — *Sleep-time Compute*](https://arxiv.org/abs/2504.13171)
   - [Codex memories docs](https://learn.chatgpt.com/docs/customization/memories?surface=cli)
 
-### Section 2: Planning and building
+### Section 2: Planning
 
 #### 05 · Planning a change
 
@@ -175,6 +175,8 @@ Compare the three records for the homepage example. The **spec** gives the build
   - [Michael Nygard — *Documenting Architecture Decisions* (2011)](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions) · [adr.github.io](https://adr.github.io/) · [Thoughtworks Technology Radar: Lightweight ADRs](https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records)
   - [Anthropic — *Effective harnesses for long-running agents*](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 
+### Section 3: Building and verification
+
 #### 07 · Building
 
 At 26:10 Alex mentions the [TLDR skill](https://github.com/zazencodes/skills/tree/main/skills/tldr) for getting a shorter build report. In a scratch repo with an initial commit and the homepage spec checked in, run `git worktree add -b gargoyle ../gargoyle-build`. Start the builder in that folder and give it the spec path. Compare `git status` in each folder. Ask the builder which assumptions it made and which files contain the resulting behavior.
@@ -187,8 +189,6 @@ At 26:10 Alex mentions the [TLDR skill](https://github.com/zazencodes/skills/tre
 - **Build loops & Git worktrees:**
   - [Claude Code: Give Claude a check to run](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run)
   - [Git worktree docs](https://git-scm.com/docs/git-worktree) · [Claude Code worktrees & `.worktreeinclude`](https://code.claude.com/docs/en/worktrees) · [Codex worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees)
-
-### Section 3: Verification
 
 #### 08 · Verification
 
